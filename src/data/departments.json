@@ -1,0 +1,10 @@
+[
+  { "slug": "fruit-veg", "name": "Fruit & Veg", "blurb": "Fresh every morning: herbs, chillies, okra, mangoes and the everyday basics.", "art": { "type": "fruit", "a": "#e4572e", "b": "#4c9a2a" }, "tint": "#fde8df" },
+  { "slug": "butchery", "name": "Halal Butchery", "blurb": "Lamb, chicken and beef, cut to order at the counter. Ask for curry cut, mince or chops.", "art": { "type": "meat", "a": "#c2414b", "b": "#f3d7c9" }, "tint": "#fbe4e6" },
+  { "slug": "spices", "name": "Spices & Masalas", "blurb": "Whole and ground spices, blends and spice mixes from across South Asia and the Middle East.", "art": { "type": "spice", "a": "#d97706", "b": "#7c2d12" }, "tint": "#fdf0d5" },
+  { "slug": "rice-flour-lentils", "name": "Rice, Flour & Lentils", "blurb": "Basmati in every size, chapati flour, daals and pulses for the week ahead.", "art": { "type": "sack", "a": "#d6b98c", "b": "#8a6a3b" }, "tint": "#f5ecdc" },
+  { "slug": "bakery", "name": "Bakery", "blurb": "Naan, flatbreads, rusks and sweet treats, with fresh deliveries daily.", "art": { "type": "bread", "a": "#d4a056", "b": "#8b5a2b" }, "tint": "#f8ebd8" },
+  { "slug": "dairy", "name": "Dairy & Eggs", "blurb": "Yoghurt, paneer, labneh, ghee and free-range eggs.", "art": { "type": "dairy", "a": "#f4f1ea", "b": "#3b82a0" }, "tint": "#e5f1f6" },
+  { "slug": "pantry", "name": "World Pantry", "blurb": "Oils, pickles, sauces, tins and the brands you grew up with.", "art": { "type": "jar", "a": "#b45309", "b": "#1f6f4a" }, "tint": "#e6f2ea" },
+  { "slug": "frozen", "name": "Frozen", "blurb": "Parathas, samosas, kebabs and frozen veg for quick dinners.", "art": { "type": "box", "a": "#60a5c9", "b": "#1e3a5f" }, "tint": "#e3eef8" }
+]

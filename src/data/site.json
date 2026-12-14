@@ -1,0 +1,45 @@
+{
+  "_note": "All business details below are FICTIONAL demonstration content. Phone and WhatsApp use Ofcom's reserved drama ranges (01632 960xxx, 07700 900xxx); email uses the reserved example.com domain.",
+  "name": "Marigold World Market",
+  "shortName": "Marigold",
+  "tagline": "Halal butchery, fresh produce & world foods",
+  "description": "A demonstration website for an independent world-foods grocer: fresh fruit and veg, a halal butcher counter, spices, rice and pantry staples, with WhatsApp ordering and click-and-collect.",
+  "url": "https://marigold-market-demo.pages.dev",
+  "locale": "en_GB",
+  "demo": true,
+  "noindex": true,
+  "phone": { "display": "01632 960 123", "tel": "+441632960123" },
+  "whatsapp": { "display": "07700 900 123", "number": "447700900123" },
+  "email": "hello@example.com",
+  "address": {
+    "line1": "12 Example Row",
+    "town": "Cambridge",
+    "postcode": "CB1 0ZZ",
+    "country": "United Kingdom"
+  },
+  "geo": { "lat": 52.2053, "lng": 0.1218 },
+  "directionsUrl": "https://www.google.com/maps/search/?api=1&query=Cambridge%2C%20UK",
+  "timezone": "Europe/London",
+  "hours": [
+    { "day": "Monday", "open": "09:00", "close": "20:00" },
+    { "day": "Tuesday", "open": "09:00", "close": "20:00" },
+    { "day": "Wednesday", "open": "09:00", "close": "20:00" },
+    { "day": "Thursday", "open": "09:00", "close": "20:00" },
+    { "day": "Friday", "open": "09:00", "close": "21:00" },
+    { "day": "Saturday", "open": "09:00", "close": "21:00" },
+    { "day": "Sunday", "open": "10:00", "close": "18:00" }
+  ],
+  "collection": {
+    "leadTimeHours": 2,
+    "slots": ["10:00–12:00", "12:00–14:00", "14:00–16:00", "16:00–18:00", "18:00–20:00"],
+    "freeLocalDeliveryOver": 40
+  },
+  "nav": [
+    { "label": "Shop", "href": "/shop/" },
+    { "label": "Offers", "href": "/offers/" },
+    { "label": "How to order", "href": "/order/" },
+    { "label": "About", "href": "/about/" },
+    { "label": "Visit us", "href": "/visit/" },
+    { "label": "Contact", "href": "/contact/" }
+  ]
+}

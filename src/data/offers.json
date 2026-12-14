@@ -1,0 +1,7 @@
+[
+  { "id": "basmati-deal", "title": "Basmati 10kg for £18.99", "detail": "Save £4 on extra-long basmati this week.", "productId": "basmati-10kg", "badge": "Save £4", "style": "green", "period": "weekly" },
+  { "id": "chop-deal", "title": "Lamb chops £14.99/kg", "detail": "Ask at the counter, cut while you wait.", "productId": "lamb-chops", "badge": "Butcher's pick", "style": "red", "period": "weekly" },
+  { "id": "ghee-deal", "title": "Pure ghee £8.99", "detail": "£1 off the 1kg tub.", "productId": "ghee", "badge": "£1 off", "style": "gold", "period": "weekly" },
+  { "id": "paratha-deal", "title": "Parathas 2 for £5", "detail": "Mix and match any two packs of frozen parathas.", "productId": "parathas", "badge": "2 for £5", "style": "blue", "period": "weekly" },
+  { "id": "biryani-deal", "title": "Biryani mix £1.49", "detail": "Pair with basmati for a weekend feast.", "productId": "biryani-mix", "badge": "Weekend feast", "style": "gold", "period": "weekly" }
+]

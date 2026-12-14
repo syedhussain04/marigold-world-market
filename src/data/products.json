@@ -1,0 +1,47 @@
+[
+  { "id": "alphonso-mangoes", "name": "Mangoes (box of 6)", "dept": "fruit-veg", "price": 7.5, "unit": "box", "tags": ["vegan", "gluten-free", "popular"], "art": { "type": "fruit", "a": "#f59e0b", "b": "#4c9a2a" }, "desc": "Sweet, fragrant mangoes. Seasonal availability." },
+  { "id": "okra", "name": "Okra (bhindi)", "dept": "fruit-veg", "price": 2.2, "unit": "500g", "tags": ["vegan", "gluten-free"], "art": { "type": "chilli", "a": "#4d7c2a", "b": "#2f5a17" }, "desc": "Tender pods, perfect for bhindi masala." },
+  { "id": "green-chillies", "name": "Green chillies", "dept": "fruit-veg", "price": 0.99, "unit": "200g", "tags": ["vegan", "gluten-free", "popular"], "art": { "type": "chilli", "a": "#3f9b2e", "b": "#1f5c12" }, "desc": "Fresh and fiery." },
+  { "id": "fresh-coriander", "name": "Fresh coriander bunch", "dept": "fruit-veg", "price": 0.89, "unit": "bunch", "tags": ["vegan", "gluten-free"], "art": { "type": "leaf", "a": "#3a9d3a", "b": "#1f6b2a" }, "desc": "Big, fragrant bunches." },
+  { "id": "red-onions", "name": "Red onions", "dept": "fruit-veg", "price": 1.6, "unit": "1kg", "tags": ["vegan", "gluten-free"], "art": { "type": "fruit", "a": "#8b2f5a", "b": "#5b8c2a" }, "desc": "Kitchen essential." },
+  { "id": "pomegranates", "name": "Pomegranates", "dept": "fruit-veg", "price": 1.25, "unit": "each", "was": 1.5, "tags": ["vegan", "gluten-free"], "art": { "type": "fruit", "a": "#b91c3c", "b": "#7c5a2a" }, "desc": "Jewel-bright seeds." },
+  { "id": "ginger-garlic", "name": "Fresh ginger root", "dept": "fruit-veg", "price": 1.1, "unit": "250g", "tags": ["vegan", "gluten-free"], "art": { "type": "root", "a": "#d9b26f", "b": "#9a7440" }, "desc": "Firm, aromatic root." },
+  { "id": "methi", "name": "Methi (fenugreek leaves)", "dept": "fruit-veg", "price": 0.99, "unit": "bunch", "tags": ["vegan", "gluten-free"], "art": { "type": "leaf", "a": "#4f9a3a", "b": "#2d6620" }, "desc": "For aloo methi and parathas." },
+
+  { "id": "lamb-curry-cut", "name": "Lamb curry cut (bone-in)", "dept": "butchery", "price": 11.99, "unit": "1kg", "tags": ["halal", "gluten-free", "popular"], "art": { "type": "meat", "a": "#b23a48", "b": "#f3d7c9" }, "desc": "Cut to order at the counter." },
+  { "id": "chicken-thighs", "name": "Boneless chicken thighs", "dept": "butchery", "price": 7.49, "unit": "1kg", "tags": ["halal", "gluten-free", "popular"], "art": { "type": "meat", "a": "#e7a88f", "b": "#fbe7dc" }, "desc": "Skin off, trimmed." },
+  { "id": "beef-mince", "name": "Beef mince (lean)", "dept": "butchery", "price": 8.99, "unit": "1kg", "tags": ["halal", "gluten-free"], "art": { "type": "meat", "a": "#a3323f", "b": "#e9c3b6" }, "desc": "Great for kebabs and keema." },
+  { "id": "lamb-chops", "name": "Lamb chops", "dept": "butchery", "price": 14.99, "unit": "1kg", "was": 16.99, "tags": ["halal", "gluten-free"], "art": { "type": "meat", "a": "#c0485a", "b": "#f6dccf" }, "desc": "Trimmed and ready to marinate." },
+  { "id": "marinated-tikka", "name": "Marinated chicken tikka", "dept": "butchery", "price": 6.5, "unit": "500g", "tags": ["halal", "new"], "art": { "type": "meat", "a": "#d9622b", "b": "#f8d9c4" }, "desc": "House marinade, ready for the grill." },
+
+  { "id": "garam-masala", "name": "Garam masala", "dept": "spices", "price": 2.49, "unit": "200g", "tags": ["vegan", "gluten-free", "popular"], "art": { "type": "spice", "a": "#8a4b2a", "b": "#5c2e14" }, "desc": "Warm, aromatic blend." },
+  { "id": "turmeric", "name": "Ground turmeric", "dept": "spices", "price": 1.99, "unit": "400g", "tags": ["vegan", "gluten-free"], "art": { "type": "spice", "a": "#e2a614", "b": "#8a5a07" }, "desc": "Bright and earthy." },
+  { "id": "kashmiri-chilli", "name": "Kashmiri chilli powder", "dept": "spices", "price": 2.29, "unit": "200g", "tags": ["vegan", "gluten-free"], "art": { "type": "spice", "a": "#c2321f", "b": "#6e1a0f" }, "desc": "Rich colour, gentle heat." },
+  { "id": "cumin-seeds", "name": "Cumin seeds (jeera)", "dept": "spices", "price": 2.19, "unit": "400g", "tags": ["vegan", "gluten-free"], "art": { "type": "spice", "a": "#9b7a4a", "b": "#5e4521" }, "desc": "Whole seeds for tadka." },
+  { "id": "biryani-mix", "name": "Biryani spice mix", "dept": "spices", "price": 1.49, "unit": "pack", "was": 1.99, "tags": ["vegan"], "art": { "type": "box", "a": "#c2410c", "b": "#facc15" }, "desc": "Everything you need in one pack." },
+
+  { "id": "basmati-10kg", "name": "Extra-long basmati rice", "dept": "rice-flour-lentils", "price": 18.99, "unit": "10kg", "was": 22.99, "tags": ["vegan", "gluten-free", "popular"], "art": { "type": "sack", "a": "#e8d6b0", "b": "#1f6f4a" }, "desc": "Aged grains that cook up long and fluffy." },
+  { "id": "chapati-flour", "name": "Chapati flour (atta)", "dept": "rice-flour-lentils", "price": 9.99, "unit": "10kg", "tags": ["vegan"], "art": { "type": "sack", "a": "#f1e4c6", "b": "#b45309" }, "desc": "Wholemeal flour for soft rotis." },
+  { "id": "red-lentils", "name": "Red lentils (masoor daal)", "dept": "rice-flour-lentils", "price": 2.49, "unit": "1kg", "tags": ["vegan", "gluten-free"], "art": { "type": "sack", "a": "#f0c3a4", "b": "#c2410c" }, "desc": "Quick-cooking and comforting." },
+  { "id": "chickpeas", "name": "Chickpeas (kabuli chana)", "dept": "rice-flour-lentils", "price": 2.79, "unit": "2kg", "tags": ["vegan", "gluten-free"], "art": { "type": "sack", "a": "#ecd9b0", "b": "#7c5a2a" }, "desc": "For chana masala and hummus." },
+  { "id": "gram-flour", "name": "Gram flour (besan)", "dept": "rice-flour-lentils", "price": 3.49, "unit": "2kg", "tags": ["vegan", "gluten-free"], "art": { "type": "sack", "a": "#f4dc8a", "b": "#a16207" }, "desc": "For pakoras and bhajis." },
+
+  { "id": "garlic-naan", "name": "Garlic & coriander naan (4)", "dept": "bakery", "price": 1.99, "unit": "pack", "tags": ["popular"], "art": { "type": "bread", "a": "#e0b26a", "b": "#8b5a2b" }, "desc": "Soft, blistered and ready to warm." },
+  { "id": "khubz", "name": "Arabic flatbread (khubz)", "dept": "bakery", "price": 1.25, "unit": "pack of 5", "tags": ["vegan"], "art": { "type": "bread", "a": "#ecc98e", "b": "#a8763c" }, "desc": "Thin pocket breads." },
+  { "id": "cake-rusk", "name": "Cake rusks", "dept": "bakery", "price": 2.49, "unit": "box", "tags": ["new"], "art": { "type": "box", "a": "#d97706", "b": "#fde68a" }, "desc": "Perfect with chai." },
+  { "id": "baklava", "name": "Pistachio baklava", "dept": "bakery", "price": 5.99, "unit": "500g", "tags": [], "art": { "type": "bread", "a": "#c98b3b", "b": "#4d7c2a" }, "desc": "Honey-soaked layers." },
+
+  { "id": "paneer", "name": "Paneer block", "dept": "dairy", "price": 3.29, "unit": "400g", "tags": ["gluten-free", "popular"], "art": { "type": "dairy", "a": "#faf7ef", "b": "#2563eb" }, "desc": "Firm, fresh and great for grilling." },
+  { "id": "natural-yoghurt", "name": "Natural set yoghurt", "dept": "dairy", "price": 2.49, "unit": "1kg", "tags": ["gluten-free"], "art": { "type": "dairy", "a": "#ffffff", "b": "#3b82a0" }, "desc": "Thick and creamy." },
+  { "id": "ghee", "name": "Pure ghee", "dept": "dairy", "price": 8.99, "unit": "1kg", "was": 9.99, "tags": ["gluten-free"], "art": { "type": "jar", "a": "#f2c94c", "b": "#a16207" }, "desc": "Rich, nutty and golden." },
+  { "id": "eggs", "name": "Free-range eggs", "dept": "dairy", "price": 3.2, "unit": "12", "tags": ["gluten-free"], "art": { "type": "egg", "a": "#f3e3c3", "b": "#c08a4a" }, "desc": "Large, free-range." },
+
+  { "id": "mustard-oil", "name": "Mustard oil", "dept": "pantry", "price": 4.49, "unit": "1L", "tags": ["vegan", "gluten-free"], "art": { "type": "bottle", "a": "#e0a526", "b": "#7c4a03" }, "desc": "Pungent and traditional." },
+  { "id": "mango-pickle", "name": "Mango pickle", "dept": "pantry", "price": 2.29, "unit": "400g", "tags": ["vegan", "gluten-free"], "art": { "type": "jar", "a": "#d98a1c", "b": "#7f1d1d" }, "desc": "Tangy, spicy achar." },
+  { "id": "tamarind", "name": "Tamarind paste", "dept": "pantry", "price": 1.79, "unit": "400g", "tags": ["vegan", "gluten-free"], "art": { "type": "jar", "a": "#6b3a1f", "b": "#d4a056" }, "desc": "Sweet-sour depth for chutneys." },
+  { "id": "rose-syrup", "name": "Rose syrup", "dept": "pantry", "price": 3.49, "unit": "700ml", "tags": ["vegan", "gluten-free", "new"], "art": { "type": "bottle", "a": "#e2557a", "b": "#7a1235" }, "desc": "For falooda and sharbat." },
+
+  { "id": "parathas", "name": "Frozen plain parathas", "dept": "frozen", "price": 2.99, "unit": "pack of 5", "was": 3.49, "tags": ["vegan", "popular"], "art": { "type": "box", "a": "#60a5c9", "b": "#f8fafc" }, "desc": "Flaky, straight from the pan." },
+  { "id": "veg-samosas", "name": "Vegetable samosas", "dept": "frozen", "price": 3.49, "unit": "pack of 12", "tags": ["vegan"], "art": { "type": "box", "a": "#2f7fb0", "b": "#f59e0b" }, "desc": "Oven or fryer ready." },
+  { "id": "seekh-kebabs", "name": "Lamb seekh kebabs", "dept": "frozen", "price": 4.99, "unit": "pack of 10", "tags": ["halal"], "art": { "type": "box", "a": "#1e3a5f", "b": "#c2414b" }, "desc": "Spiced and grill-ready." }
+]
