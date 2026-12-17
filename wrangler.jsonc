@@ -1,0 +1,9 @@
+// Cloudflare Workers (static assets) settings. Build: npm run build, deploy: npx wrangler deploy
+{
+  "name": "marigold-world-market",
+  "compatibility_date": "2026-06-01",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  }
+}
