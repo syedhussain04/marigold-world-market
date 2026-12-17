@@ -11,12 +11,17 @@
     "test": "node scripts/test.mjs",
     "images": "node scripts/optimise-images.mjs"
   },
-  "engines": { "node": ">=20" },
+  "engines": {
+    "node": ">=20"
+  },
   "devDependencies": {
     "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.0"
   },
   "optionalDependencies": {
     "sharp": "^0.35.0"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true
   }
 }
