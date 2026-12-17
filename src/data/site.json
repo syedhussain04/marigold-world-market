@@ -4,7 +4,7 @@
   "shortName": "Marigold",
   "tagline": "Halal butchery, fresh produce & world foods",
   "description": "A demonstration website for an independent world-foods grocer: fresh fruit and veg, a halal butcher counter, spices, rice and pantry staples, with WhatsApp ordering and click-and-collect.",
-  "url": "",
+  "url": "https://marigold-world-market.tpass2843.workers.dev",
   "_urlNote": "Leave empty and set the SITE_URL environment variable (e.g. in Cloudflare Pages settings) to the real deployed address. Cloudflare's CF_PAGES_URL is used as a fallback. With no URL, canonical/Open Graph URL tags and the sitemap are omitted.",
   "locale": "en_GB",
   "demo": true,
