@@ -1,7 +1,7 @@
 // Site chrome: demo banner, header, mobile menu, footer, sticky mobile bar
 // and the shopping-list drawer. Shared by every page through the Base layout.
 import { html } from '../lib/html.mjs';
-import { site, departments } from '../lib/data.mjs';
+import { site, departments, hoursSummary } from '../lib/data.mjs';
 import { Icon } from './Icons.mjs';
 
 export const Logo = ({ className = '' } = {}) => html`
@@ -28,7 +28,7 @@ export const Header = ({ path }) => html`
   <header class="sticky top-0 z-40 border-b border-stone-200/80 bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/80">
     <div class="hidden border-b border-stone-200/70 text-[0.82rem] text-stone-700 md:block">
       <div class="container-x flex h-9 items-center justify-between gap-6">
-        <p class="flex items-center gap-2">${Icon('clock', 'size-4 text-forest-700')}<span data-open-status>Open daily · see hours</span></p>
+        <p class="flex items-center gap-2">${Icon('clock', 'size-4 text-forest-700')}<span data-open-status>${hoursSummary} · see hours</span></p>
         <ul class="flex items-center gap-6">
           <li class="flex items-center gap-1.5">${Icon('store', 'size-4 text-forest-700')}Click &amp; collect in ${site.collection.leadTimeHours} hours</li>
           <li class="flex items-center gap-1.5">${Icon('truck', 'size-4 text-forest-700')}Free local delivery over £${site.collection.freeLocalDeliveryOver}</li>
@@ -50,15 +50,15 @@ export const Header = ({ path }) => html`
           <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-stone-500">${Icon('search', 'size-4')}</span>
         </div>
       </form>
-      <button type="button" class="btn btn-ghost relative h-11 px-3" data-basket-open aria-label="Open your shopping list">
-        ${Icon('basket', 'size-5')}<span class="hidden sm:inline">My list</span>
-        <span class="count-badge" data-basket-count hidden>0</span>
+      <button type="button" class="btn btn-ghost relative h-11 px-3" data-basket-open>
+        ${Icon('basket', 'size-5')}<span class="sr-only sm:not-sr-only">My list</span><span class="sr-only" data-basket-sr></span>
+        <span class="count-badge" data-basket-count aria-hidden="true" hidden>0</span>
       </button>
       <button type="button" class="btn btn-ghost h-11 px-3 lg:hidden" data-menu-toggle aria-expanded="false" aria-controls="mobile-menu">
         ${Icon('menu', 'size-5')}<span class="sr-only">Menu</span>
       </button>
     </div>
-    <div id="mobile-menu" class="border-t border-stone-200 bg-cream lg:hidden" hidden>
+    <div id="mobile-menu" class="max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain border-t border-stone-200 bg-cream lg:hidden" hidden>
       <div class="container-x space-y-5 py-5">
         <form action="/shop/" method="get" role="search">
           <label for="mobile-search" class="sr-only">Search products</label>
@@ -99,7 +99,7 @@ export const Footer = () => html`
         <h2 class="footer-title">Help</h2>
         <ul class="footer-list">
           <li><a href="/order/">How to order</a></li>
-          <li><a href="/offers/">This week's offers</a></li>
+          <li><a href="/offers/">Current offers</a></li>
           <li><a href="/visit/">Opening hours &amp; directions</a></li>
           <li><a href="/about/">About us</a></li>
           <li><a href="/contact/">Contact</a></li>
@@ -111,7 +111,7 @@ export const Footer = () => html`
           <p>${site.address.line1}<br>${site.address.town} ${site.address.postcode}</p>
           <p><a class="underline-offset-4 hover:underline" href="tel:${site.phone.tel}">${site.phone.display}</a></p>
           <p><a class="underline-offset-4 hover:underline" href="mailto:${site.email}">${site.email}</a></p>
-          <p data-open-status class="font-medium text-marigold-300">Open daily</p>
+          <p data-open-status class="font-medium text-marigold-300">${hoursSummary}</p>
         </address>
       </div>
     </div>
@@ -132,7 +132,7 @@ export const MobileBar = () => html`
       <li><a class="mobile-action" href="tel:${site.phone.tel}">${Icon('phone')}<span>Call</span></a></li>
       <li><a class="mobile-action text-[#0b7a3c]" href="${whatsappHref}" target="_blank" rel="noopener">${Icon('whatsapp')}<span>WhatsApp</span></a></li>
       <li><a class="mobile-action" href="${site.directionsUrl}" target="_blank" rel="noopener">${Icon('directions')}<span>Directions</span></a></li>
-      <li><button type="button" class="mobile-action relative w-full" data-basket-open aria-label="Open your shopping list">${Icon('basket')}<span>My list</span><span class="count-badge right-[calc(50%-1.6rem)] top-1" data-basket-count hidden>0</span></button></li>
+      <li><button type="button" class="mobile-action relative w-full" data-basket-open>${Icon('basket')}<span>My list</span><span class="sr-only" data-basket-sr></span><span class="count-badge right-[calc(50%-1.6rem)] top-1" data-basket-count aria-hidden="true" hidden>0</span></button></li>
     </ul>
   </nav>`;
 
@@ -152,6 +152,10 @@ export const BasketDrawer = () => html`
           <a href="/shop/" class="btn btn-primary mt-5">Browse the shop</a>
         </div>
         <form data-basket-form class="mt-6 space-y-4" hidden>
+          <div class="flex items-baseline justify-between border-t border-stone-200 pt-4 text-sm text-forest-800" data-basket-savings-row hidden>
+            <span class="font-medium">Offer savings</span>
+            <span class="font-semibold tabular-nums" data-basket-savings>£0.00</span>
+          </div>
           <div class="flex items-baseline justify-between border-t border-stone-200 pt-4">
             <span class="font-medium">Estimated total</span>
             <span class="font-display text-2xl font-semibold" data-basket-total>£0.00</span>
@@ -164,13 +168,15 @@ export const BasketDrawer = () => html`
             </div>
             <div>
               <label class="label" for="order-day">Collection day</label>
-              <select class="input h-11 w-full" id="order-day" name="day" data-collection-days></select>
+              <select class="input h-11 w-full" id="order-day" name="day" data-collection-days required></select>
             </div>
             <div class="sm:col-span-2">
               <label class="label" for="order-slot">Collection time</label>
-              <select class="input h-11 w-full" id="order-slot" name="slot">
+              <select class="input h-11 w-full" id="order-slot" name="slot" required>
                 ${site.collection.slots.map((s) => html`<option>${s}</option>`)}
               </select>
+              <p class="mt-1 text-xs text-stone-600">UK time. Days and times update each time you open your list.</p>
+              <p class="mt-2 text-sm font-medium text-chilli" data-slot-error role="alert" hidden></p>
             </div>
             <div class="sm:col-span-2">
               <label class="label" for="order-notes">Notes for the butcher or team <span class="font-normal text-stone-500">(optional)</span></label>
@@ -187,4 +193,4 @@ export const BasketDrawer = () => html`
     </div>
   </dialog>
   <div class="sr-only" aria-live="polite" data-live></div>
-  <div class="toast" data-toast role="status" hidden></div>`;
+  <div class="toast" data-toast aria-hidden="true" hidden></div>`;

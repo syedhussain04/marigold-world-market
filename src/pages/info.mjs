@@ -1,9 +1,9 @@
 // Offers, How to order, About, Visit, Contact and 404 pages.
 import { html } from '../lib/html.mjs';
-import { site, offers, products } from '../lib/data.mjs';
+import { site, offersNotExpired, products, hoursSummary } from '../lib/data.mjs';
 import { Icon } from '../components/Icons.mjs';
 import { OfferCard, ProductCard, SectionHeading } from '../components/Cards.mjs';
-import { HoursTable, MapCard, OrderSteps, WhatsAppButton } from '../components/Store.mjs';
+import { HoursTable, MapCard, OrderSteps, SpecialHours, WhatsAppButton } from '../components/Store.mjs';
 
 const PageHeader = ({ eyebrow, title, intro }) => html`
   <section class="border-b border-stone-200 bg-white/60">
@@ -16,17 +16,19 @@ const PageHeader = ({ eyebrow, title, intro }) => html`
 
 const offersPage = () => {
   const onSale = products.filter((p) => typeof p.was === 'number' && p.was > p.price);
+  const offers = offersNotExpired();
   return {
     path: '/offers/',
-    title: 'Weekly offers',
-    description: 'This week’s demonstration offers on basmati, butchery, dairy and frozen favourites.',
+    title: 'Offers',
+    description: 'Current demonstration offers on basmati, butchery, dairy and frozen favourites.',
     body: html`
-      ${PageHeader({ eyebrow: 'Weekly offers', title: 'This week’s best buys', intro: 'New deals every Monday, while stocks last. All offers on this site are demonstration content.' })}
+      ${PageHeader({ eyebrow: 'Offers', title: 'Current best buys', intro: 'Each offer shows its end date and disappears when it ends. All offers on this site are demonstration content.' })}
       <section class="container-x py-12" aria-labelledby="featured-offers"><h2 id="featured-offers" class="sr-only">Featured offers</h2>
-        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">${offers.map(OfferCard)}</div>
+        <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3" data-offer-group>${offers.map(OfferCard)}</div>
+        <p class="rounded-2xl border border-dashed border-stone-300 bg-white p-6 text-center text-stone-700" data-offers-empty ${offers.length ? html`hidden` : ''}>No demo offers are running right now.</p>
       </section>
       <section class="container-x" aria-labelledby="reduced-title">
-        ${SectionHeading({ title: html`<span id="reduced-title">Reduced this week</span>`, intro: 'Everything with a lower price right now.' })}
+        ${SectionHeading({ title: html`<span id="reduced-title">Reduced prices</span>`, intro: 'Everything with a lower price right now.' })}
         <div class="grid grid-cols-2 gap-3 sm:gap-5 lg:grid-cols-4">${onSale.map((p) => ProductCard(p))}</div>
       </section>`
   };
@@ -89,7 +91,7 @@ const aboutPage = () => ({
         <ul>
           <li><strong>Fresh first.</strong> Produce and meat arrive daily.</li>
           <li><strong>Halal you can trust.</strong> A real shop would name its certifying body here.</li>
-          <li><strong>Fair prices.</strong> Weekly offers on the staples families buy most.</li>
+          <li><strong>Fair prices.</strong> Regular offers on the staples families buy most.</li>
           <li><strong>Local service.</strong> Real people answer the phone and WhatsApp.</li>
         </ul>
       </div>
@@ -97,7 +99,7 @@ const aboutPage = () => ({
         <h2 class="flex items-center gap-2 text-lg font-semibold">${Icon('info', 'size-5 text-marigold-700')}About this demo</h2>
         <p class="mt-3 text-sm text-stone-800">This is a portfolio project showing what a modern, mobile-first website could do for an independent grocer.</p>
         <ul class="mt-4 space-y-2 text-sm text-stone-800">
-          ${['Fast on 4G phones with no heavy plugins', 'Search, filters and weekly offers', 'WhatsApp ordering with collection slots', 'Live “open now” status from real hours', 'Accessible, with keyboard and screen-reader support', 'Products and offers edited in simple data files'].map((t) => html`<li class="flex gap-2">${Icon('check', 'size-4 mt-0.5 shrink-0 text-forest-700')}${t}</li>`)}
+          ${['Fast on 4G phones with no heavy plugins', 'Search, filters and dated offers', 'WhatsApp ordering with collection slots', 'Live “open now” status from real hours', 'Accessible, with keyboard and screen-reader support', 'Products and offers edited in simple data files'].map((t) => html`<li class="flex gap-2">${Icon('check', 'size-4 mt-0.5 shrink-0 text-forest-700')}${t}</li>`)}
         </ul>
         <p class="mt-4 text-xs text-stone-600">Names, prices, offers, the address and contact numbers are all fictional.</p>
       </aside>
@@ -114,8 +116,9 @@ const visitPage = () => ({
       <div class="space-y-6">
         <div class="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8">
           <h2 class="font-display text-2xl font-semibold text-forest-900">Opening hours</h2>
-          <p class="mt-2 flex items-center gap-2 font-medium text-forest-700">${Icon('clock', 'size-5')}<span data-open-status>Open daily</span></p>
+          <p class="mt-2 flex items-center gap-2 font-medium text-forest-700">${Icon('clock', 'size-5')}<span data-open-status>${hoursSummary}</span></p>
           <div class="mt-4">${HoursTable()}</div>
+          ${SpecialHours()}
         </div>
         <div class="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8">
           <h2 class="font-display text-2xl font-semibold text-forest-900">Address</h2>
@@ -145,7 +148,7 @@ const contactPage = () => ({
       </ul>
       <form class="rounded-3xl border border-stone-200 bg-white p-6 sm:p-8" data-contact-form novalidate>
         <h2 class="font-display text-2xl font-semibold text-forest-900">Send a message</h2>
-        <p class="mt-1 text-sm text-stone-700">This form opens your email app with the message filled in, so it needs no server.</p>
+        <p class="mt-1 text-sm text-stone-700">This form doesn’t send anything itself. It opens your email app with the message filled in, and you press Send there.</p>
         <div class="mt-6 grid gap-4 sm:grid-cols-2">
           <div><label class="label" for="c-name">Name</label><input class="input h-11 w-full" id="c-name" name="name" autocomplete="name" required></div>
           <div><label class="label" for="c-phone">Phone <span class="font-normal text-stone-500">(optional)</span></label><input class="input h-11 w-full" id="c-phone" name="phone" type="tel" autocomplete="tel"></div>
@@ -153,7 +156,12 @@ const contactPage = () => ({
           <div class="sm:col-span-2"><label class="label" for="c-msg">Message</label><textarea class="input w-full py-2" id="c-msg" name="message" rows="5" required></textarea></div>
         </div>
         <p class="mt-3 hidden text-sm font-medium text-chilli" data-form-error role="alert">Please add your name and a message.</p>
-        <button type="submit" class="btn btn-primary mt-5 h-12 w-full sm:w-auto">${Icon('mail')}Write email</button>
+        <button type="submit" class="btn btn-primary mt-5 h-12 w-full sm:w-auto">${Icon('mail')}Open email to send</button>
+        <div class="mt-5 rounded-2xl bg-forest-50 p-4 text-sm text-stone-800 outline-none" data-contact-feedback tabindex="-1" hidden>
+          <p class="font-semibold text-forest-900">Your email app should now open with your message ready.</p>
+          <p class="mt-1">Nothing has been sent yet: press Send in your email app. If no email app opened, write to <a class="font-medium underline underline-offset-2" href="mailto:${site.email}">${site.email}</a> instead.</p>
+          <button type="button" class="btn btn-ghost mt-3 h-11 border border-stone-300 bg-white" data-copy-email>${Icon('copy', 'size-4')}Copy email address</button>
+        </div>
       </form>
     </section>`
 });
@@ -162,6 +170,7 @@ const notFound = () => ({
   path: '/404.html',
   file: '404.html',
   title: 'Page not found',
+  noCanonical: true,
   description: 'That page could not be found.',
   body: html`
     <section class="container-x py-24 text-center">

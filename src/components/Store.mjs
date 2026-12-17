@@ -1,6 +1,6 @@
 // Store information blocks: opening hours, location card, ordering steps.
 import { html } from '../lib/html.mjs';
-import { site } from '../lib/data.mjs';
+import { site, formatDate, ukToday } from '../lib/data.mjs';
 import { Icon } from './Icons.mjs';
 import { whatsappHref } from './Chrome.mjs';
 
@@ -8,9 +8,27 @@ export const HoursTable = () => html`
   <table class="w-full text-sm" data-hours-table>
     <caption class="sr-only">Opening hours (demo)</caption>
     <tbody class="divide-y divide-stone-200">
-      ${site.hours.map((h) => html`<tr data-day="${h.day}"><th scope="row" class="py-2.5 pr-4 text-left font-medium">${h.day}</th><td class="py-2.5 text-right tabular-nums">${h.open} – ${h.close}</td></tr>`)}
+      ${['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday', 'Sunday'].map((day) => {
+        const h = site.hours.find((x) => x.day === day);
+        return html`<tr data-day="${day}"><th scope="row" class="py-2.5 pr-4 text-left font-medium">${day}</th><td class="py-2.5 text-right tabular-nums">${!h || h.closed ? 'Closed' : `${h.open} – ${h.close}`}</td></tr>`;
+      })}
     </tbody>
   </table>`;
+
+// Date-specific changes (bank holidays etc.). Past dates are dropped at build
+// time and hidden in the browser once they pass.
+export const SpecialHours = () => {
+  const today = ukToday();
+  const upcoming = (site.hoursExceptions || []).filter((e) => e.date >= today).sort((a, b) => a.date.localeCompare(b.date));
+  if (!upcoming.length) return '';
+  return html`
+  <div class="mt-5 rounded-2xl bg-marigold-50 p-4" data-special-hours>
+    <h3 class="text-sm font-semibold text-ink">Holiday and special hours <span class="font-normal text-stone-600">(demo)</span></h3>
+    <ul class="mt-2 space-y-1 text-sm">
+      ${upcoming.map((e) => html`<li class="flex justify-between gap-4" data-date="${e.date}"><span>${formatDate(e.date)} · ${e.label || 'Special hours'}</span><span class="shrink-0 whitespace-nowrap tabular-nums font-medium">${e.closed ? 'Closed' : `${e.open} – ${e.close}`}</span></li>`)}
+    </ul>
+  </div>`;
+};
 
 // A stylised, lightweight map illustration. It is decorative; the real
 // directions link opens Google Maps in a new tab.

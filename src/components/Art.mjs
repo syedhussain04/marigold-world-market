@@ -1,7 +1,7 @@
 // Original SVG product illustrations. Each type is drawn in a 120×120 box and
 // coloured from the product's data (a = main colour, b = accent colour).
 // To use real photography instead, set `image` on a product (see README).
-import { html, raw } from '../lib/html.mjs';
+import { escape, html, raw } from '../lib/html.mjs';
 
 const shadow = '<ellipse cx="60" cy="104" rx="34" ry="6" fill="#000" opacity=".08"/>';
 const shine = (x, y, r = 7) => `<ellipse cx="${x}" cy="${y}" rx="${r}" ry="${r * 0.6}" fill="#fff" opacity=".35" transform="rotate(-30 ${x} ${y})"/>`;
@@ -90,5 +90,5 @@ const shapes = {
 export const Art = ({ type = 'box', a = '#d97706', b = '#14532d', label = '', size = 120, className = '' }) => {
   const draw = shapes[type] || shapes.box;
   const labelled = Boolean(label);
-  return html`<svg class="${className}" viewBox="0 0 120 120" width="${size}" height="${size}" ${raw(labelled ? `role="img" aria-label="${label.replace(/"/g, '&quot;')}"` : 'aria-hidden="true" focusable="false"')}>${raw(draw(a, b))}</svg>`;
+  return html`<svg class="${className}" viewBox="0 0 120 120" width="${size}" height="${size}" ${raw(labelled ? `role="img" aria-label="${escape(label)}"` : 'aria-hidden="true" focusable="false"')}>${raw(draw(a, b))}</svg>`;
 };

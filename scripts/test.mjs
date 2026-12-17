@@ -1,9 +1,10 @@
 // Automated QA with Playwright: every page on mobile and desktop, internal
 // links, console errors, accessibility basics, interactions and performance.
-// Usage: npm run build && npm test   (needs `npm i -D playwright` + `npx playwright install chromium`,
-// or set CHROME_PATH to an installed Chrome.)
+// Usage: npm run build && npm test   (after `npm install`, run `npx playwright install chromium` once,
+// or set CHROME_PATH to an installed Chrome/Chromium.)
 import { spawn } from 'node:child_process';
-import { mkdir, readdir, stat } from 'node:fs/promises';
+import { mkdir, readdir, readFile, stat } from 'node:fs/promises';
+import { gzipSync } from 'node:zlib';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 
@@ -187,9 +188,15 @@ for (const path of ['/', '/shop/']) {
   await cdp.send('Network.enable');
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: (1.6 * 1024 * 1024) / 8, uploadThroughput: (750 * 1024) / 8 });
   await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
-  let bytes = 0;
-  page.on('response', async (r) => { try { bytes += (await r.body()).length; } catch {} });
   await page.goto(BASE + path, { waitUntil: 'load' });
+  // Page weight: every same-origin file the page loaded, measured from dist/ on disk
+  // (raw and gzip -9). The preview server doesn't compress, Cloudflare does.
+  const loaded = await page.evaluate(() => [location.pathname, ...performance.getEntriesByType('resource').map((e) => new URL(e.name).pathname)]);
+  let raw = 0; let gz = 0;
+  for (const p of new Set(loaded)) {
+    const file = join('dist', p.endsWith('/') ? `${p}index.html` : p);
+    try { const buf = await readFile(file); raw += buf.length; gz += gzipSync(buf, { level: 9 }).length; } catch { fail(`perf ${path}`, `could not size ${p}`); }
+  }
   const lcp = await page.evaluate(() => new Promise((resolve) => {
     let v = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) v = e.startTime; }).observe({ type: 'largest-contentful-paint', buffered: true });
     setTimeout(() => resolve(v), 1500);
@@ -198,7 +205,7 @@ for (const path of ['/', '/shop/']) {
     let v = 0; new PerformanceObserver((l) => { for (const e of l.getEntries()) if (!e.hadRecentInput) v += e.value; }).observe({ type: 'layout-shift', buffered: true });
     setTimeout(() => resolve(v), 500);
   }));
-  perf.push({ path, lcpMs: Math.round(lcp), cls: Number(cls.toFixed(3)), kb: Math.round(bytes / 1024) });
+  perf.push({ path, lcpMs: Math.round(lcp), cls: Number(cls.toFixed(3)), rawKB: Number((raw / 1024).toFixed(1)), gzipKB: Number((gz / 1024).toFixed(1)) });
   if (lcp > 2500) fail(`perf ${path}`, `LCP ${Math.round(lcp)} ms > 2500 ms`);
   if (cls > 0.1) fail(`perf ${path}`, `CLS ${cls.toFixed(3)} > 0.1`);
   await context.close();

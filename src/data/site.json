@@ -4,7 +4,8 @@
   "shortName": "Marigold",
   "tagline": "Halal butchery, fresh produce & world foods",
   "description": "A demonstration website for an independent world-foods grocer: fresh fruit and veg, a halal butcher counter, spices, rice and pantry staples, with WhatsApp ordering and click-and-collect.",
-  "url": "https://marigold-market-demo.pages.dev",
+  "url": "",
+  "_urlNote": "Leave empty and set the SITE_URL environment variable (e.g. in Cloudflare Pages settings) to the real deployed address. Cloudflare's CF_PAGES_URL is used as a fallback. With no URL, canonical/Open Graph URL tags and the sitemap are omitted.",
   "locale": "en_GB",
   "demo": true,
   "noindex": true,
@@ -28,6 +29,12 @@
     { "day": "Friday", "open": "09:00", "close": "21:00" },
     { "day": "Saturday", "open": "09:00", "close": "21:00" },
     { "day": "Sunday", "open": "10:00", "close": "18:00" }
+  ],
+  "_hoursNote": "A closed day is written { \"day\": \"Sunday\", \"closed\": true }. Date-specific changes go in hoursExceptions (YYYY-MM-DD, UK dates); past dates are ignored. These holiday hours are demonstration content.",
+  "hoursExceptions": [
+    { "date": "2026-12-25", "label": "Christmas Day", "closed": true },
+    { "date": "2026-12-26", "label": "Boxing Day", "open": "10:00", "close": "16:00" },
+    { "date": "2027-01-01", "label": "New Year’s Day", "closed": true }
   ],
   "collection": {
     "leadTimeHours": 2,

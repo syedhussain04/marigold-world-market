@@ -1,5 +1,5 @@
 import { html } from '../lib/html.mjs';
-import { site, departments, products, offers, productById } from '../lib/data.mjs';
+import { site, departments, products, offersNotExpired, productById, hoursSummary } from '../lib/data.mjs';
 import { Art } from '../components/Art.mjs';
 import { Icon } from '../components/Icons.mjs';
 import { SectionHeading, ProductCard, DeptCard, OfferCard } from '../components/Cards.mjs';
@@ -18,8 +18,9 @@ const popularSearches = ['basmati', 'paneer', 'lamb', 'chapati flour', 'mango', 
 
 export default () => {
   const featured = products.filter((p) => p.tags.includes('popular')).slice(0, 8);
+  const offers = offersNotExpired();
   const lead = offers[0];
-  const leadProduct = productById[lead.productId];
+  const leadProduct = lead && productById[lead.productId];
   return [{
     path: '/',
     title: 'Home',
@@ -37,7 +38,7 @@ export default () => {
             ${WhatsAppButton({ className: 'h-13 px-6 text-base' })}
           </div>
           <ul class="mt-8 flex max-w-xl flex-wrap gap-3 text-sm">
-            <li class="trust">${Icon('clock', 'size-5 text-forest-700')}<span data-open-status>Open daily</span></li>
+            <li class="trust">${Icon('clock', 'size-5 text-forest-700')}<span data-open-status>${hoursSummary}</span></li>
             <li class="trust">${Icon('store', 'size-5 text-forest-700')}Click &amp; collect</li>
             <li class="trust">${Icon('truck', 'size-5 text-forest-700')}Free delivery £${site.collection.freeLocalDeliveryOver}+</li>
           </ul>
@@ -52,10 +53,10 @@ export default () => {
               })}
             </ul>
           </div>
-          <div class="absolute -bottom-5 left-1/2 flex w-max -translate-x-1/2 items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-xl">
+          ${lead && leadProduct ? html`<div class="absolute -bottom-5 left-1/2 flex w-max -translate-x-1/2 items-center gap-3 rounded-2xl bg-white p-3 pr-5 shadow-xl" data-offer data-starts="${lead.starts}" data-ends="${lead.ends}">
             <span class="grid size-12 place-items-center rounded-xl bg-marigold-100">${Art({ ...leadProduct.art, size: 44, className: 'size-10' })}</span>
-            <span class="text-sm leading-tight"><span class="block text-xs font-semibold uppercase tracking-wider text-chilli">This week</span><span class="font-semibold">${lead.title}</span></span>
-          </div>
+            <span class="text-sm leading-tight"><span class="block text-xs font-semibold uppercase tracking-wider text-chilli">Demo offer</span><span class="font-semibold">${lead.title}</span></span>
+          </div>` : ''}
         </div>
       </div>
       <div class="container-x">
@@ -73,10 +74,11 @@ export default () => {
 
     <section class="mt-24 bg-forest-50/70 py-16" aria-labelledby="offers-title">
       <div class="container-x">
-        ${SectionHeading({ eyebrow: 'Weekly offers', title: html`<span id="offers-title">This week’s best buys</span>`, intro: 'Fresh deals every Monday. These are demonstration offers.', action: { href: '/offers/', label: 'All offers' } })}
-        <div class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0">
-          ${offers.slice(0, 4).map((o) => html`<div class="w-[82%] shrink-0 snap-start sm:w-[45%] lg:w-auto">${OfferCard(o)}</div>`)}
+        ${SectionHeading({ eyebrow: 'Offers', title: html`<span id="offers-title">Current best buys</span>`, intro: 'Each offer shows its end date. These are demonstration offers.', action: { href: '/offers/', label: 'All offers' } })}
+        <div class="-mx-4 flex snap-x snap-mandatory gap-4 overflow-x-auto px-4 pb-4 [scrollbar-width:thin] lg:mx-0 lg:grid lg:grid-cols-4 lg:overflow-visible lg:px-0" data-offer-group data-offer-limit="4">
+          ${offers.map((o, i) => html`<div class="w-[82%] shrink-0 snap-start sm:w-[45%] lg:w-auto" data-offer-slot ${i >= 4 ? html`hidden` : ''}>${OfferCard(o)}</div>`)}
         </div>
+        <p class="rounded-2xl border border-dashed border-stone-300 bg-white p-6 text-center text-stone-700" data-offers-empty ${offers.length ? html`hidden` : ''}>No demo offers are running right now.</p>
       </div>
     </section>
 

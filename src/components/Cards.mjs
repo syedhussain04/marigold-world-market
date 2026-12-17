@@ -1,6 +1,6 @@
 // Reusable cards: products, departments, offers, and section headings.
 import { html, raw } from '../lib/html.mjs';
-import { deptBySlug, formatPrice, productById, productsIn, TAG_LABELS } from '../lib/data.mjs';
+import { deptBySlug, formatDate, formatPrice, productById, productsIn, TAG_LABELS } from '../lib/data.mjs';
 import { Art } from './Art.mjs';
 import { Icon } from './Icons.mjs';
 
@@ -80,12 +80,12 @@ const OFFER_STYLE = {
 export const OfferCard = (o) => {
   const p = productById[o.productId];
   return html`
-  <article class="offer-card bg-gradient-to-br ${OFFER_STYLE[o.style] || OFFER_STYLE.green}">
+  <article class="offer-card bg-gradient-to-br ${OFFER_STYLE[o.style] || OFFER_STYLE.green}" data-offer data-starts="${o.starts}" data-ends="${o.ends}">
     <div class="relative z-10 flex h-full flex-col pr-16 sm:pr-20">
       <p class="inline-flex w-fit items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-bold uppercase tracking-wider backdrop-blur">${Icon('tag', 'size-3.5')}${o.badge}</p>
       <h3 class="mt-4 font-display text-2xl font-semibold leading-tight">${o.title}</h3>
       <p class="mt-2 text-sm opacity-90">${o.detail}</p>
-      <p class="mt-auto pt-5 text-xs font-medium opacity-90"><span data-countdown>Ends Sunday</span> · demo offer</p>
+      <p class="mt-auto pt-5 text-xs font-medium opacity-90"><span data-countdown>Ends ${formatDate(o.ends)}</span> · demo offer</p>
       ${p ? html`<button type="button" class="btn mt-3 w-fit bg-white text-forest-900 hover:bg-cream" data-add-id="${p.id}" aria-label="Add ${p.name} to your list">${Icon('plus', 'size-4')}Add to list</button>` : ''}
     </div>
     ${p ? Art({ ...p.art, size: 150, className: 'pointer-events-none absolute -bottom-4 -right-5 size-28 opacity-95 drop-shadow-xl' }) : ''}

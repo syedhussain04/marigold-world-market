@@ -1,6 +1,6 @@
 // Base page layout: SEO head, structured data, chrome and scripts.
 import { html, raw } from '../lib/html.mjs';
-import { site, products } from '../lib/data.mjs';
+import { site, siteUrl, products, offersNotExpired } from '../lib/data.mjs';
 import { IconSprite } from '../components/Icons.mjs';
 import { DemoBanner, Header, Footer, MobileBar, BasketDrawer } from '../components/Chrome.mjs';
 import { productIndexScript } from '../components/Cards.mjs';
@@ -12,7 +12,7 @@ const jsonLd = () => ({
   '@type': 'GroceryStore',
   name: `${site.name} (portfolio demo)`,
   description: site.description,
-  url: site.url,
+  url: siteUrl || undefined,
   telephone: site.phone.tel,
   email: site.email,
   address: {
@@ -23,12 +23,28 @@ const jsonLd = () => ({
     addressCountry: 'GB'
   },
   geo: { '@type': 'GeoCoordinates', latitude: site.geo.lat, longitude: site.geo.lng },
-  openingHours: site.hours.map((h) => `${DAY_SCHEMA[h.day]} ${h.open}-${h.close}`)
+  openingHours: site.hours.filter((h) => !h.closed).map((h) => `${DAY_SCHEMA[h.day]} ${h.open}-${h.close}`)
 });
 
-export const Base = ({ path, title, description, body, assets }) => {
+// What the browser script needs: hours, collection rules and offers that
+// haven't ended (multibuy pricing and expiry are checked in the browser too).
+const siteConfig = () => ({
+  hours: site.hours,
+  exceptions: site.hoursExceptions || [],
+  timezone: site.timezone,
+  whatsapp: site.whatsapp.number,
+  email: site.email,
+  shop: site.shortName,
+  leadTimeHours: site.collection.leadTimeHours,
+  slots: site.collection.slots,
+  offers: offersNotExpired().map(({ id, title, productId, starts, ends, multibuy }) => ({ id, title, productId, starts, ends, multibuy }))
+});
+
+export const Base = ({ path, title, description, body, assets, noCanonical = false }) => {
   const fullTitle = path === '/' ? `${site.name} · ${site.tagline}` : `${title} · ${site.name}`;
-  const canonical = new URL(path, site.url).href;
+  // URL tags only when the real deployment address is known (see siteUrl in data.mjs).
+  const canonical = siteUrl && !noCanonical ? new URL(path, siteUrl).href : '';
+  const ogImage = siteUrl && assets.ogImage ? new URL(assets.ogImage, siteUrl).href : '';
   return html`<!doctype html>
 <html lang="en-GB">
 <head>
@@ -37,18 +53,18 @@ export const Base = ({ path, title, description, body, assets }) => {
   <title>${fullTitle}</title>
   <meta name="description" content="${description}">
   ${site.noindex ? html`<meta name="robots" content="noindex, nofollow">` : ''}
-  <link rel="canonical" href="${canonical}">
+  ${canonical ? html`<link rel="canonical" href="${canonical}">` : ''}
   <meta name="theme-color" content="#14532d">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  ${assets.touchIcon ? html`<link rel="apple-touch-icon" href="${assets.touchIcon}">` : ''}
   <meta property="og:type" content="website">
   <meta property="og:locale" content="${site.locale}">
   <meta property="og:site_name" content="${site.name}">
   <meta property="og:title" content="${fullTitle}">
   <meta property="og:description" content="${description}">
-  <meta property="og:url" content="${canonical}">
-  <meta property="og:image" content="${new URL('/og-image.png', site.url).href}">
-  <meta name="twitter:card" content="summary_large_image">
+  ${canonical ? html`<meta property="og:url" content="${canonical}">` : ''}
+  ${ogImage ? html`<meta property="og:image" content="${ogImage}"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">` : ''}
+  <meta name="twitter:card" content="${ogImage ? 'summary_large_image' : 'summary'}">
   <link rel="stylesheet" href="${assets.css}">
   <script type="module" src="${assets.js}"></script>
   <script type="application/ld+json">${raw(JSON.stringify(jsonLd()).replace(/</g, '\\u003c'))}</script>
@@ -63,7 +79,7 @@ export const Base = ({ path, title, description, body, assets }) => {
   ${MobileBar()}
   ${BasketDrawer()}
   ${productIndexScript(products)}
-  <script type="application/json" id="site-config">${raw(JSON.stringify({ hours: site.hours, timezone: site.timezone, whatsapp: site.whatsapp.number, shop: site.shortName, leadTimeHours: site.collection.leadTimeHours, slots: site.collection.slots }).replace(/</g, '\\u003c'))}</script>
+  <script type="application/json" id="site-config">${raw(JSON.stringify(siteConfig()).replace(/</g, '\\u003c'))}</script>
 </body>
 </html>`;
 };
